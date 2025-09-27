@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>📧 Email Validator Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📧 Email Validator</h1>
+      <p>Cek validasi akun email pegawai dengan mudah 🌤️</p>
+    </header>
+
+    <main>
+      <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <label class="file-label">
+          Pilih File Excel
+          <input type="file" name="file" required>
+        </label>
+        <button type="submit" class="btn-primary">🚀 Upload & Validasi</button>
+      </form>
+
+      {% if tables %}
+        <section class="result-section">
+          <h2>📊 Hasil Validasi</h2>
+          <div class="table-container">
+            {{ tables|safe }}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if download %}
+        <a href="{{ download }}" class="btn-download">⬇️ Download Hasil Excel</a>
+      {% endif %}
+    </main>
+
+    <footer>
+      <p>✨ by : KAMISANDI | DISKOMINFO KAB. PURWAKARTA </p>
+    </footer>
+  </div>
+</body>
+</html>
